@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<section class="page-title">
+  <div>
+    <p class="eyebrow">Order Queue</p>
+    <h1>Coffee Orders</h1>
+  </div>
+  <a class="button primary" href="/orders/new">Add Order</a>
+</section>
+
+<% if (orders.length === 0) { %>
+  <section class="empty-state">
+    <h2>No orders yet</h2>
+    <p>Start by placing the first coffee order for a customer.</p>
+    <a class="button primary" href="/orders/new">Create First Order</a>
+  </section>
+<% } else { %>
+  <section class="table-wrap" aria-label="Coffee order list">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Coffee</th>
+          <th>Size</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach((order) => { %>
+          <tr>
+            <td>
+              <strong><%= order.customerName %></strong>
+              <span><%= order.email %></span>
+            </td>
+            <td><%= order.coffeeType %></td>
+            <td><%= order.size %></td>
+            <td><%= order.quantity %></td>
+            <td><span class="status"><%= order.status %></span></td>
+            <td class="actions">
+              <a class="button ghost" href="/orders/<%= order.id %>">View</a>
+              <a class="button ghost" href="/orders/<%= order.id %>/edit">Edit</a>
+              <form action="/orders/<%= order.id %>/delete" method="POST">
+                <button class="button danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Coffee Order Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="/orders">Coffee Order Manager</a>
+      <div class="nav-links">
+        <a class="<%= currentPath === '/orders' ? 'active' : '' %>" href="/orders">Orders</a>
+        <a class="<%= currentPath === '/orders/new' ? 'active' : '' %>" href="/orders/new">New Order</a>
+        <a class="<%= currentPath === '/analysis' ? 'active' : '' %>" href="/analysis">Analysis</a>
+      </div>
+    </nav>
+  </header>
+  <main class="page">

@@ -1,0 +1,17 @@
+{
+  "name": "coffee-order-manager",
+  "version": "1.0.0",
+  "description": "Coffee Order Manager built with Node.js, Express, EJS, and JSON file storage.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

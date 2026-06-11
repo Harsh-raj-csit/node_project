@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<section class="page-title">
+  <div>
+    <p class="eyebrow">Order Form</p>
+    <h1><%= title %></h1>
+  </div>
+  <a class="button ghost" href="/orders">Back to Orders</a>
+</section>
+
+<form class="order-form" action="<%= action %>" method="POST" novalidate>
+  <div class="field">
+    <label for="customerName">Customer Name</label>
+    <input id="customerName" name="customerName" value="<%= order.customerName %>" required minlength="2">
+    <% if (errors.customerName) { %><p class="error"><%= errors.customerName %></p><% } %>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" value="<%= order.email %>" required>
+    <% if (errors.email) { %><p class="error"><%= errors.email %></p><% } %>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="coffeeType">Coffee Type</label>
+      <select id="coffeeType" name="coffeeType" required>
+        <option value="">Select coffee</option>
+        <% coffeeTypes.forEach((type) => { %>
+          <option value="<%= type %>" <%= order.coffeeType === type ? 'selected' : '' %>><%= type %></option>
+        <% }) %>
+      </select>
+      <% if (errors.coffeeType) { %><p class="error"><%= errors.coffeeType %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="size">Size</label>
+      <select id="size" name="size" required>
+        <option value="">Select size</option>
+        <% sizes.forEach((size) => { %>
+          <option value="<%= size %>" <%= order.size === size ? 'selected' : '' %>><%= size %></option>
+        <% }) %>
+      </select>
+      <% if (errors.size) { %><p class="error"><%= errors.size %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="number" name="quantity" value="<%= order.quantity %>" min="1" max="20" required>
+      <% if (errors.quantity) { %><p class="error"><%= errors.quantity %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <% statuses.forEach((status) => { %>
+          <option value="<%= status %>" <%= order.status === status ? 'selected' : '' %>><%= status %></option>
+        <% }) %>
+      </select>
+      <% if (errors.status) { %><p class="error"><%= errors.status %></p><% } %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="4"><%= order.notes %></textarea>
+  </div>
+
+  <div class="form-actions">
+    <button class="button primary" type="submit"><%= submitLabel %></button>
+    <a class="button ghost" href="/orders">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>

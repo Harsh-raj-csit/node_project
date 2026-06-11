@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<section class="page-title">
+  <div>
+    <p class="eyebrow">Order Summary</p>
+    <h1><%= order.customerName %></h1>
+  </div>
+  <div class="header-actions">
+    <a class="button ghost" href="/orders/<%= order.id %>/edit">Edit</a>
+    <a class="button ghost" href="/orders">All Orders</a>
+  </div>
+</section>
+
+<section class="summary">
+  <dl>
+    <div>
+      <dt>Customer Email</dt>
+      <dd><%= order.email %></dd>
+    </div>
+    <div>
+      <dt>Coffee Type</dt>
+      <dd><%= order.coffeeType %></dd>
+    </div>
+    <div>
+      <dt>Size</dt>
+      <dd><%= order.size %></dd>
+    </div>
+    <div>
+      <dt>Quantity</dt>
+      <dd><%= order.quantity %></dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd><span class="status"><%= order.status %></span></dd>
+    </div>
+    <div>
+      <dt>Placed</dt>
+      <dd><%= new Date(order.createdAt).toLocaleString() %></dd>
+    </div>
+  </dl>
+
+  <% if (order.notes) { %>
+    <div class="notes">
+      <h2>Notes</h2>
+      <p><%= order.notes %></p>
+    </div>
+  <% } %>
+
+  <form action="/orders/<%= order.id %>/delete" method="POST">
+    <button class="button danger" type="submit">Delete Order</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

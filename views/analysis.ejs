@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="page-title">
+  <div>
+    <p class="eyebrow">Architecture Notes</p>
+    <h1>System Design Analysis</h1>
+  </div>
+</section>
+
+<section class="analysis-grid">
+  <article>
+    <h2>CRUD Operations</h2>
+    <p>The application creates orders with <code>POST /orders</code>, reads them through <code>GET /orders</code> and <code>GET /orders/:id</code>, updates them with <code>POST /orders/:id/edit</code>, and deletes them through <code>POST /orders/:id/delete</code>. The JSON file acts as a lightweight database.</p>
+  </article>
+
+  <article>
+    <h2>Routing</h2>
+    <p>Order behavior is isolated in <code>routes/orders.js</code>, while <code>app.js</code> owns global routes, static assets, view setup, and error handlers. This keeps the route layer readable and easy to extend.</p>
+  </article>
+
+  <article>
+    <h2>Middleware Usage</h2>
+    <p>Express middleware parses form bodies, serves public assets, exposes navigation state to templates, validates order input, and handles 404 or server errors consistently.</p>
+  </article>
+
+  <article>
+    <h2>Template Rendering</h2>
+    <p>EJS renders dynamic pages for order lists, forms, summaries, errors, and this analysis view. Shared partials provide a consistent header and footer across pages.</p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>
